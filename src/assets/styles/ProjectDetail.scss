@@ -24,6 +24,7 @@
     --pd-radius-md: 16px;
     --pd-radius-lg: 20px;
     --pd-transition: 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+    --pd-logo-height: clamp(2.5rem, 6vw, 4.25rem);
 
     /* Layout -------------------------------------------------------------- */
     display: flex;
@@ -163,6 +164,26 @@
         letter-spacing: -0.04em;
         line-height: 1.02;
         text-wrap: balance;
+    }
+
+    .project-detail-header__title img.project-detail-header__logo {
+        display: none;
+        width: auto;
+        height: var(--pd-logo-height, clamp(2.5rem, 6vw, 4.25rem));
+        max-width: 100%;
+        margin: 0;
+        object-fit: contain;
+    }
+
+    .light-mode
+        &
+        .project-detail-header__title
+        img.project-detail-header__logo--light,
+    .dark-mode
+        &
+        .project-detail-header__title
+        img.project-detail-header__logo--dark {
+        display: block;
     }
 
     .project-detail-dates {
@@ -920,6 +941,8 @@
 
 @media screen and (max-width: 700px) {
     .project-detail-container {
+        --pd-logo-height: clamp(2.1rem, 10vw, 3rem);
+
         max-width: 100%;
         padding-right: 5%;
         padding-left: 5%;

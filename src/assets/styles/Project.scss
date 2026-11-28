@@ -45,6 +45,9 @@
 }
 
 .projects-container .projects-grid .project-card h2 {
+    --project-logo-height: 2.25rem;
+
+    max-width: 100%;
     margin-top: 8px;
     margin-bottom: 12px;
     font-family: var(--font-display);
@@ -52,6 +55,31 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.25;
+}
+
+.projects-container .projects-grid .project-card h2 img.project-card__logo {
+    display: none;
+    width: auto;
+    height: var(--project-logo-height, 2.25rem);
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 0;
+    object-fit: contain;
+}
+
+.light-mode
+    .projects-container
+    .projects-grid
+    .project-card
+    h2
+    img.project-card__logo--light,
+.dark-mode
+    .projects-container
+    .projects-grid
+    .project-card
+    h2
+    img.project-card__logo--dark {
+    display: block;
 }
 
 .projects-container .projects-grid .project-card p {
@@ -86,6 +114,8 @@
 
     @media (max-width: 567px) {
         .projects-container .projects-grid .project-card h2 {
+            --project-logo-height: 2rem;
+
             font-size: 1.25rem;
         }
     }

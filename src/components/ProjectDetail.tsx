@@ -289,7 +289,32 @@ function ProjectDetail() {
       </Button>
 
       <header className="project-detail-header">
-        <h1 className="project-detail-header__title">{project.title}</h1>
+        <h1 className="project-detail-header__title">
+          {project.logo ? (
+            <>
+              <img
+                src={project.logo.light}
+                alt={project.title}
+                className="project-detail-header__logo project-detail-header__logo--light"
+                width={1200}
+                height={168}
+                loading="eager"
+                decoding="async"
+              />
+              <img
+                src={project.logo.dark}
+                alt={project.title}
+                className="project-detail-header__logo project-detail-header__logo--dark"
+                width={1200}
+                height={168}
+                loading="eager"
+                decoding="async"
+              />
+            </>
+          ) : (
+            project.title
+          )}
+        </h1>
 
         {project.dates && (
           <p className="project-detail-dates">{project.dates}</p>

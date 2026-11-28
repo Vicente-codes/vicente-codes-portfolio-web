@@ -13,7 +13,32 @@ function Project() {
                         <Link to={`/proyectos/${project.slug}`}>
                             <img src={project.thumbnail} className="zoom" alt={`Miniatura de ${project.title}`} />
                         </Link>
-                        <h2>{project.title}</h2>
+                        <h2>
+                            {project.logo ? (
+                                <>
+                                    <img
+                                        src={project.logo.light}
+                                        alt={project.title}
+                                        className="project-card__logo project-card__logo--light"
+                                        width={1200}
+                                        height={168}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                    <img
+                                        src={project.logo.dark}
+                                        alt={project.title}
+                                        className="project-card__logo project-card__logo--dark"
+                                        width={1200}
+                                        height={168}
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
+                                </>
+                            ) : (
+                                project.title
+                            )}
+                        </h2>
                         <p>{project.shortDescription}</p>
                     </div>
                 ))}

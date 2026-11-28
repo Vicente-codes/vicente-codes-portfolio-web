@@ -8,6 +8,8 @@ import ccP2 from "../assets/images/cc/ccProductDetail2.png";
 import ccPanel from "../assets/images/cc/ccPanel.png";
 import ccEditar from "../assets/images/cc/ccEditarP.png";
 import ccMobiles from "../assets/images/cc/ccMoviles2.png";
+import ccLogoLight from "../assets/images/cc/cc5-lightmode.png";
+import ccLogoDark from "../assets/images/cc/cc5-darkmode.png";
 
 //Custom Camis vds
 import ccVideo from "../assets/videos/ccVideo.mp4";
@@ -52,6 +54,11 @@ export interface Project {
   /** Main image displayed right below the description */
   heroImage: string;
   video?: string;
+  /**
+   * Theme-specific logo variants. When present, the logo replaces the text
+   * title in the project card and detail header.
+   */
+  logo?: { light: string; dark: string };
   /** Author's role and responsibilities in the project */
   role: string;
   challenges: ProjectChallenge[];
@@ -68,6 +75,7 @@ export const projects: Project[] = [
   {
     slug: "custom-camis",
     title: "Custom Camis",
+    logo: { light: ccLogoLight, dark: ccLogoDark },
     dates: "(Oct 2025 - Feb 2026)",
     subtitle: "E-commerce B2B/B2C a medida (Laravel + Docker)",
     shortDescription:
