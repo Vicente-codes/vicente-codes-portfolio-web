@@ -1,5 +1,7 @@
-.dark-mode .about-section {
+.dark-mode .about-section { /* brand (por defecto) */
     background-color: rgba(0, 0, 0, 0.2);
+    --wave-gradient: linear-gradient(135deg, #2ec5ca, #2496ed);
+    --wave-opacity: 0.55;
 }
 
 .about-section {
@@ -10,15 +12,31 @@
     width: 100%;
     padding: 0px 15%;
     min-height: 700px;
-    background-image: url("../images/bg-dark.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
+    position: relative;
+    isolation: isolate;
+    /* El ::before usa position: fixed para que el fondo quede anclado al
+       viewport (como el antiguo background-attachment: fixed); clip-path
+       recorta ese fixed a la caja de la sección. */
+    clip-path: inset(0);
+    --wave-gradient: linear-gradient(135deg, #d1d3d4, #d1d3d4);
+    --wave-opacity: 1;
+}
+
+.about-section::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: var(--wave-gradient);
+    opacity: var(--wave-opacity);
+    -webkit-mask: url("../images/bg-waves.png") center / cover no-repeat;
+            mask: url("../images/bg-waves.png") center / cover no-repeat;
 }
 
 .about-section .content {
     text-align: left;
+    position: relative;
     z-index: 2;
 
     .social_icons {
@@ -109,6 +127,7 @@
 }
 
 .about-section .image-wrapper {
+    position: relative;
     z-index: 2;
     img {
         width: 150px;
